@@ -622,7 +622,10 @@ class FishTTSPlugin(Star):
             recent_mode=recent_mode if recent_mode in ("keywords", "always", "off") else "keywords",
             recent_count=_as_int(m.get("recent_count"), 3, lo=1, hi=10),
             recent_minutes=_as_int(m.get("recent_minutes"), 30, lo=1, hi=1440),
-            recent_keywords=_as_list(keywords) if keywords is not None else _DEFAULT_KEYWORDS,
+            # 空列表（设置页清空）与缺省同义：回退默认词表。
+            # 关闭关键词触发请用 recent_mode=off，而不是清空词表——
+            # 否则 keywords 模式下 _mentions() 恒为 False，截获静默失效。
+            recent_keywords=_as_list(keywords) or _DEFAULT_KEYWORDS,
             quote_note=_as_str(m.get("quote_note"), _DEFAULT_QUOTE_NOTE),
             recent_note=_as_str(m.get("recent_note"), _DEFAULT_RECENT_NOTE),
         )
